@@ -67,7 +67,17 @@ with scan:
     with left:
         with st.container(border=True):
             html('<div class="section-label">০১ / আপনার পাতার ছবি</div>')
-            f = st.file_uploader('পাতার ছবি আপলোড করুন (JPG, PNG, WebP; সর্বোচ্চ ১০ MB)', type=['jpg','jpeg','png','webp'])
+            image_source = st.radio(
+                'ছবি দেওয়ার পদ্ধতি',
+                ['upload', 'camera'],
+                format_func=lambda mode: '📁 ছবি আপলোড করুন' if mode == 'upload' else '📷 ক্যামেরা দিয়ে ছবি তুলুন',
+                horizontal=True, key='leaf_image_source'
+            )
+            if image_source == 'camera':
+                st.caption('ব্রাউজারে ক্যামেরার অনুমতি দিন। একটি পাতার পরিষ্কার ছবি তুলে নিন। ক্যামেরা কাজ না করলে ছবি আপলোডের অপশন ব্যবহার করুন।')
+                f = st.camera_input('পাতার ছবি তুলুন', key='leaf_camera_photo')
+            else:
+                f = st.file_uploader('পাতার ছবি আপলোড করুন (JPG, PNG, WebP; সর্বোচ্চ ১০ MB)', type=['jpg','jpeg','png','webp'], key='leaf_upload_photo')
             crop, suggested, digest = None, None, None
             if f is not None:
                 try:
@@ -89,15 +99,15 @@ with scan:
             if im is not None and suggested is not None:
                 choice = st.radio('নিজে ফসল নিশ্চিত করুন', crop_options(suggested), index=None,
                                   format_func=lambda x: CROPS.get(x,'অন্য ফসল / নিশ্চিত নই'),
-                                  key='crop_choice_v3_'+digest, horizontal=True)
+                                  key='crop_choice_v4_'+image_source+'_'+digest, horizontal=True)
                 if choice == 'Other':
                     st.info('এই ফসল বা ছবি সমর্থিত নয়। রোগের ফলাফল দেওয়া হবে না।')
                 elif choice is not None and not can_assess(suggested, choice, True):
                     st.warning('মডেলের প্রস্তাব '+CROPS[suggested]+'; আপনি '+CROPS[choice]+' বেছে নিয়েছেন। ফসল মেলেনি, তাই পাতা পরীক্ষা বন্ধ আছে। প্রস্তাব সঠিক হলে সেটি বেছে নিন; না হলে অন্য ফসল / নিশ্চিত নই বেছে নতুন পরিষ্কার ছবি দিন।')
                 elif choice is not None:
                     crop = choice
-                    key = (crop, digest, 'conservative-1-crop-warning')
-                    confirmed = st.checkbox('আমি নিশ্চিত, এটি এই ফসলের একটি পাতার পরিষ্কার ছবি; জমি বা অন্য কোনো বস্তুর ছবি নয়।', key='confirm_v3_'+digest+'_'+crop)
+                    key = (crop, digest, image_source, 'conservative-1-crop-warning')
+                    confirmed = st.checkbox('আমি নিশ্চিত, এটি এই ফসলের একটি পাতার পরিষ্কার ছবি; জমি বা অন্য কোনো বস্তুর ছবি নয়।', key='confirm_v4_'+image_source+'_'+digest+'_'+crop)
                     confirmed = can_assess(suggested, choice, confirmed)
             if st.session_state.get('assessment_key') != key or not confirmed:
                 st.session_state.pop('assessment',None); st.session_state.pop('assessment_key',None)
@@ -118,7 +128,7 @@ with scan:
             html('<div class="section-label">০২ / পরীক্ষার ফলাফল</div>')
             result = st.session_state.get('assessment') if key is not None and confirmed and st.session_state.get('assessment_key')==key else None
             if result is None:
-                html('<div class="empty"><div class="empty-icon">🍃</div><strong>আপনার ফলাফল এখানে দেখা যাবে</strong><p>ফসল বেছে নিয়ে পাতার ছবি আপলোড করুন, তারপর পাতা পরীক্ষা করুন বাটনে চাপুন।</p></div>')
+                html('<div class="empty"><div class="empty-icon">🍃</div><strong>আপনার ফলাফল এখানে দেখা যাবে</strong><p>পাতার ছবি আপলোড করুন অথবা ক্যামেরা দিয়ে তুলুন, ফসল নিশ্চিত করে পাতা পরীক্ষা করুন বাটনে চাপুন।</p></div>')
             elif result['label']=='inconclusive':
                 reason = {
                     'low_score':'মডেলের অনুমানের স্কোর যথেষ্ট নয় (৮০% এর নিচে)।',
