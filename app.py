@@ -7,6 +7,8 @@ from html import escape
 import streamlit as st
 from engine import ROOT, load_image, load_model, classify
 from policy import MIN_SCORE, MIN_CROP_SCORE, MIN_MARGIN
+from crop_router import load_router, suggest_crop
+from crop_selection import crop_options, can_assess
 POLICY = json.loads((ROOT / "reliability_evaluation.json").read_text(encoding="utf-8"))
 
 st.set_page_config(page_title='Smart Plant Disease Detection', page_icon='🌿', layout='wide')
@@ -26,6 +28,10 @@ assert set(BN) == set(KB), 'Knowledge base label mismatch'
 @st.cache_resource
 def model():
     return load_model()
+
+@st.cache_resource
+def router():
+    return load_router()
 
 HERO_ART = base64.b64encode((ROOT / 'assets' / 'hero-crops.webp').read_bytes()).decode('ascii')
 
@@ -52,27 +58,50 @@ def reference(label):
         st.caption('শিক্ষামূলক তথ্য; রোগ নিশ্চিত না করে কোনো চিকিৎসা করবেন না। রাসায়নিকের নাম বা মাত্রা নির্ধারণ করা হয়নি।')
 
 with scan:
+    st.warning('পরীক্ষামূলক সংস্করণ — ফসলের নাম প্রস্তাব করা হয়; অজানা রোগ বা অন্য ফসল নির্ভরযোগ্যভাবে শনাক্ত করা যায় না। রোগের ফলাফল গবেষণামূলক।')
     st.subheader('পাতার ছবি পরীক্ষা করুন')
-    html('<p class="scan-intro">ফসল বেছে নিন এবং পরিষ্কার ছবি দিয়ে পরীক্ষা করুন। ফলাফল প্রাথমিক; চিকিৎসার আগে কৃষি কর্মকর্তার পরামর্শ নিন।</p>')
-    html('<div class="steps"><div class="step"><b>১</b> ফসল বেছে নিন</div><div class="step"><b>২</b> পরিষ্কার পাতার ছবি দিন</div><div class="step"><b>৩</b> ফলাফল ও করণীয় দেখুন</div></div>')
+    html('<p class="scan-intro">পরিষ্কার ছবি দিন, ধান বা টমেটো বেছে ফসল নিশ্চিত করুন। প্রস্তাবের সঙ্গে না মিললে পরীক্ষা বন্ধ থাকবে। ফলাফল প্রাথমিক; চিকিৎসার আগে কৃষি কর্মকর্তার পরামর্শ নিন।</p>')
+    html('<div class="steps"><div class="step"><b>১</b> পরিষ্কার ছবি দিন</div><div class="step"><b>২</b> ফসল নিশ্চিত করুন</div><div class="step"><b>৩</b> ফলাফল ও করণীয় দেখুন</div></div>')
     left,right = st.columns([1,1.08],gap='large')
     im,key = None,None
     with left:
         with st.container(border=True):
             html('<div class="section-label">০১ / আপনার পাতার ছবি</div>')
-            crop = st.radio('ফসল নির্বাচন করুন', ['Rice','Tomato'], format_func=lambda x: ('🌾 ' if x=='Rice' else '🍅 ')+CROPS[x], horizontal=True)
             f = st.file_uploader('পাতার ছবি আপলোড করুন (JPG, PNG, WebP; সর্বোচ্চ ১০ MB)', type=['jpg','jpeg','png','webp'])
+            crop, suggested, digest = None, None, None
             if f is not None:
                 try:
-                    raw = f.getvalue(); im = load_image(raw)
-                    key = (crop, hashlib.sha256(raw).hexdigest(), 'conservative-1')
+                    raw = f.getvalue()
+                    im = load_image(raw)
+                    digest = hashlib.sha256(raw).hexdigest()
                     st.image(im, caption='আপনার দেওয়া পাতার ছবি', use_container_width=True)
                 except Exception:
+                    im = None
                     st.error('ছবিটি খোলা যাচ্ছে না। সঠিক ফরম্যাটের পরিষ্কার ছবি দিন।')
-            confirmed = st.checkbox('এটি নির্বাচিত ফসলের একটি পাতার পরিষ্কার ছবি।')
+                if im is not None:
+                    try:
+                        suggested, _ = suggest_crop(im, router())
+                        st.info('মডেলের ফসলের প্রস্তাব (শুধু ধান ও টমেটোর মধ্যে): '+CROPS[suggested]+'। এটি নিশ্চিত শনাক্তকরণ নয়। ভুল ফসল নির্বাচন করলে সতর্কবার্তা দেখাবে এবং পরীক্ষা বন্ধ থাকবে। প্রস্তাবটি ভুল হলে অন্য ফসল / নিশ্চিত নই বেছে নিন।')
+                    except Exception:
+                        logging.exception('Crop router failed')
+                        st.error('ফসলের প্রস্তাব দেওয়া যাচ্ছে না। পরীক্ষামূলক মডেল যাচাই করুন।')
+            confirmed = False
+            if im is not None and suggested is not None:
+                choice = st.radio('নিজে ফসল নিশ্চিত করুন', crop_options(suggested), index=None,
+                                  format_func=lambda x: CROPS.get(x,'অন্য ফসল / নিশ্চিত নই'),
+                                  key='crop_choice_v3_'+digest, horizontal=True)
+                if choice == 'Other':
+                    st.info('এই ফসল বা ছবি সমর্থিত নয়। রোগের ফলাফল দেওয়া হবে না।')
+                elif choice is not None and not can_assess(suggested, choice, True):
+                    st.warning('মডেলের প্রস্তাব '+CROPS[suggested]+'; আপনি '+CROPS[choice]+' বেছে নিয়েছেন। ফসল মেলেনি, তাই পাতা পরীক্ষা বন্ধ আছে। প্রস্তাব সঠিক হলে সেটি বেছে নিন; না হলে অন্য ফসল / নিশ্চিত নই বেছে নতুন পরিষ্কার ছবি দিন।')
+                elif choice is not None:
+                    crop = choice
+                    key = (crop, digest, 'conservative-1-crop-warning')
+                    confirmed = st.checkbox('আমি নিশ্চিত, এটি এই ফসলের একটি পাতার পরিষ্কার ছবি; জমি বা অন্য কোনো বস্তুর ছবি নয়।', key='confirm_v3_'+digest+'_'+crop)
+                    confirmed = can_assess(suggested, choice, confirmed)
             if st.session_state.get('assessment_key') != key or not confirmed:
                 st.session_state.pop('assessment',None); st.session_state.pop('assessment_key',None)
-            if st.button('পাতা পরীক্ষা করুন',type='primary',use_container_width=True,disabled=im is None or not confirmed):
+            if st.button('পাতা পরীক্ষা করুন',type='primary',use_container_width=True,disabled=not confirmed or crop is None) and can_assess(suggested, crop, confirmed):
                 st.session_state.pop('assessment',None); st.session_state.pop('assessment_key',None)
                 try:
                     with st.spinner('ছবি পরীক্ষা করা হচ্ছে…'):
@@ -113,7 +142,7 @@ with scan:
                 with st.expander('সব শ্রেণির মডেল স্কোর (গবেষণার জন্য; এগুলো রোগ নির্ণয় নয়)'):
                     for label,score in result['scores'].items():
                         st.write(f"{BN[label]['name']}: {score:.1%}")
-    st.caption('সতর্ক ফলাফল নীতি: সুস্থতার নিশ্চয়তা দেওয়া হয় না। অন্যান্য ফসল, অজানা রোগ ও পাতাবিহীন ছবি নির্ভরযোগ্যভাবে শনাক্ত করা যায় না। ফসলের অমিল যাচাইটি মডেলের অনুমানের সঙ্গে নির্বাচিত ফসলের তুলনা করে; এটি আলাদা ফসল শনাক্তকারী মডেল নয়।')
+    st.caption('সতর্ক ফলাফল নীতি: সুস্থতার নিশ্চয়তা দেওয়া হয় না। অন্যান্য ফসল, অজানা রোগ ও পাতাবিহীন ছবি নির্ভরযোগ্যভাবে শনাক্ত করা যায় না। আলাদা পরীক্ষামূলক ফসল প্রস্তাব মডেল আছে; ফসলের প্রস্তাব ও ব্যবহারকারীর নির্বাচন মিলতে হবে। এটি অপরিচিত ছবি প্রত্যাখ্যানের নিশ্চয়তা নয়।')
 
 with blog:
     html('<div class="article-head"><div class="eyebrow">কৃষি জ্ঞানকোষ</div><h3>ফসলের সমস্যা চিনুন, সঠিক সময়ে যত্ন নিন।</h3><p>ধান ও টমেটোর রোগের লক্ষণ, কারণ এবং প্রাথমিক করণীয় সম্পর্কে সহজ বাংলায় পড়ুন।</p></div>')
