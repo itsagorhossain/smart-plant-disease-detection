@@ -9,6 +9,7 @@ from engine import ROOT, load_image, load_model, classify
 from policy import MIN_SCORE, MIN_CROP_SCORE, MIN_MARGIN
 from crop_router import load_router, suggest_crop
 from crop_selection import crop_options, can_assess
+from input_guard import contains_face
 POLICY = json.loads((ROOT / "reliability_evaluation.json").read_text(encoding="utf-8"))
 
 st.set_page_config(page_title='Smart Plant Disease Detection', page_icon='🌿', layout='wide')
@@ -58,7 +59,7 @@ def reference(label):
         st.caption('শিক্ষামূলক তথ্য; রোগ নিশ্চিত না করে কোনো চিকিৎসা করবেন না। রাসায়নিকের নাম বা মাত্রা নির্ধারণ করা হয়নি।')
 
 with scan:
-    st.warning('পরীক্ষামূলক সংস্করণ — ফসলের নাম প্রস্তাব করা হয়; অজানা রোগ বা অন্য ফসল নির্ভরযোগ্যভাবে শনাক্ত করা যায় না। রোগের ফলাফল গবেষণামূলক।')
+    st.warning('পরীক্ষামূলক সংস্করণ — ফসলের নাম প্রস্তাব করা হয়; মানুষের মুখ শনাক্ত হলে পরীক্ষা বন্ধ থাকে; তবে সব পাতাবিহীন ছবি, অজানা রোগ বা অন্য ফসল নির্ভরযোগ্যভাবে শনাক্ত করা যায় না। রোগের ফলাফল গবেষণামূলক।')
     st.subheader('পাতার ছবি পরীক্ষা করুন')
     html('<p class="scan-intro">পরিষ্কার ছবি দিন, ধান বা টমেটো বেছে ফসল নিশ্চিত করুন। প্রস্তাবের সঙ্গে না মিললে পরীক্ষা বন্ধ থাকবে। ফলাফল প্রাথমিক; চিকিৎসার আগে কৃষি কর্মকর্তার পরামর্শ নিন।</p>')
     html('<div class="steps"><div class="step"><b>১</b> পরিষ্কার ছবি দিন</div><div class="step"><b>২</b> ফসল নিশ্চিত করুন</div><div class="step"><b>৩</b> ফলাফল ও করণীয় দেখুন</div></div>')
@@ -84,10 +85,19 @@ with scan:
                     raw = f.getvalue()
                     im = load_image(raw)
                     digest = hashlib.sha256(raw).hexdigest()
-                    st.image(im, caption='আপনার দেওয়া পাতার ছবি', use_container_width=True)
+                    st.image(im, caption='আপনার দেওয়া ছবি', use_container_width=True)
                 except Exception:
                     im = None
                     st.error('ছবিটি খোলা যাচ্ছে না। সঠিক ফরম্যাটের পরিষ্কার ছবি দিন।')
+                if im is not None:
+                    try:
+                        if contains_face(im):
+                            st.warning('ছবিতে মানুষের মুখ শনাক্ত হয়েছে। শুধু ধান বা টমেটোর পাতার পরিষ্কার ছবি দিন। এই ছবির রোগ পরীক্ষা বন্ধ রয়েছে।')
+                            im = None
+                    except Exception:
+                        logging.exception('Input face guard failed')
+                        st.error('ছবি যাচাই করা যাচ্ছে না। আবার চেষ্টা করুন। আপাতত রোগ পরীক্ষা বন্ধ রয়েছে।')
+                        im = None
                 if im is not None:
                     try:
                         suggested, _ = suggest_crop(im, router())
@@ -99,15 +109,15 @@ with scan:
             if im is not None and suggested is not None:
                 choice = st.radio('নিজে ফসল নিশ্চিত করুন', crop_options(suggested), index=None,
                                   format_func=lambda x: CROPS.get(x,'অন্য ফসল / নিশ্চিত নই'),
-                                  key='crop_choice_v4_'+image_source+'_'+digest, horizontal=True)
+                                  key='crop_choice_v5_'+image_source+'_'+digest, horizontal=True)
                 if choice == 'Other':
                     st.info('এই ফসল বা ছবি সমর্থিত নয়। রোগের ফলাফল দেওয়া হবে না।')
                 elif choice is not None and not can_assess(suggested, choice, True):
                     st.warning('মডেলের প্রস্তাব '+CROPS[suggested]+'; আপনি '+CROPS[choice]+' বেছে নিয়েছেন। ফসল মেলেনি, তাই পাতা পরীক্ষা বন্ধ আছে। প্রস্তাব সঠিক হলে সেটি বেছে নিন; না হলে অন্য ফসল / নিশ্চিত নই বেছে নতুন পরিষ্কার ছবি দিন।')
                 elif choice is not None:
                     crop = choice
-                    key = (crop, digest, image_source, 'conservative-1-crop-warning')
-                    confirmed = st.checkbox('আমি নিশ্চিত, এটি এই ফসলের একটি পাতার পরিষ্কার ছবি; জমি বা অন্য কোনো বস্তুর ছবি নয়।', key='confirm_v4_'+image_source+'_'+digest+'_'+crop)
+                    key = (crop, digest, image_source, 'conservative-2-face-guard')
+                    confirmed = st.checkbox('আমি নিশ্চিত, এটি এই ফসলের একটি পাতার পরিষ্কার ছবি; জমি বা অন্য কোনো বস্তুর ছবি নয়।', key='confirm_v5_'+image_source+'_'+digest+'_'+crop)
                     confirmed = can_assess(suggested, choice, confirmed)
             if st.session_state.get('assessment_key') != key or not confirmed:
                 st.session_state.pop('assessment',None); st.session_state.pop('assessment_key',None)
