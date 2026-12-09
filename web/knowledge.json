@@ -1,0 +1,147 @@
+{
+  "rice_blast": {
+    "name": "ধানের ব্লাস্ট রোগ",
+    "tag": "ছত্রাকজনিত রোগ",
+    "summary": "পাতায় লম্বাটে দাগ, মাঝখানে ফ্যাকাশে রং দেখা দিতে পারে।",
+    "cause": "এক ধরনের ছত্রাকের (Pyricularia oryzae) সংক্রমণে এই রোগ হয়।",
+    "symptoms": "পাতায় দুই মাথা সরু লম্বাটে দাগ দেখা দিতে পারে। দাগের মাঝখান ফ্যাকাশে এবং চারপাশ গাঢ় হয়।",
+    "management": [
+      "কৃষি কর্মকর্তাকে পাতা দেখিয়ে রোগটি নিশ্চিত করুন। অন্য উৎসের ছবিতে মডেল অনেক সুস্থ ধানকেও ভুল করে ব্লাস্ট বলেছে।",
+      "আশপাশের গাছ নজরে রাখুন। অতিরিক্ত নাইট্রোজেন সার ব্যবহার এড়িয়ে চলুন।"
+    ],
+    "prevention": [
+      "স্থানীয়ভাবে সুপারিশ করা রোগসহনশীল জাত ব্যবহার করুন এবং সুষম সার প্রয়োগ করুন।"
+    ],
+    "english": "Rice leaf blast",
+    "crop": "Rice",
+    "sources": [
+      [
+        "Bangladesh DAE / BAMIS — rice diseases",
+        "https://www.bamis.gov.bd/en/diseases/1/all/76/"
+      ],
+      [
+        "Rice blast — Pacific Pests, Pathogens and Weeds",
+        "https://apps.lucidcentral.org/pppw_v10/text/web_full/entities/rice_blast_252.htm"
+      ]
+    ]
+  },
+  "rice_tungro": {
+    "name": "ধানের টুংরো রোগ",
+    "tag": "ভাইরাসজনিত রোগ",
+    "summary": "পাতা হলুদ বা কমলা হতে পারে, গাছের বৃদ্ধি কমে যেতে পারে।",
+    "cause": "দুটি ভাইরাস (RTBV ও RTSV) এই রোগের সঙ্গে জড়িত। সবুজ পাতাফড়িংয়ের মাধ্যমে ছড়ায়।",
+    "symptoms": "পাতা হলুদ-কমলা হতে পারে, গাছ খাটো থাকে এবং কুশির সংখ্যা কমতে পারে।",
+    "management": [
+      "কৃষি কর্মকর্তার মাধ্যমে রোগ নিশ্চিত করুন। সবুজ পাতাফড়িং ও আশপাশের আক্রান্ত গাছ নজরে রাখুন।",
+      "পাতাফড়িং নিয়ন্ত্রণের স্থানীয় উপযোগী পদ্ধতি সম্পর্কে কৃষি কর্মকর্তার পরামর্শ নিন।"
+    ],
+    "prevention": [
+      "স্থানীয়ভাবে সুপারিশ করা রোগসহনশীল জাত ব্যবহার করুন এবং জমিতে নিজে থেকে গজানো ধান নিয়ন্ত্রণ করুন।"
+    ],
+    "english": "Rice tungro",
+    "crop": "Rice",
+    "sources": [
+      [
+        "Bangladesh DAE / BAMIS — rice diseases",
+        "https://www.bamis.gov.bd/en/diseases/1/all/76/"
+      ],
+      [
+        "PhilRice — Tungro",
+        "https://www.pinoyrice.com/tungro/"
+      ]
+    ]
+  },
+  "rice_healthy": {
+    "name": "ধানের পাতা আপাতদৃষ্টিতে সুস্থ",
+    "tag": "পর্যবেক্ষণ প্রয়োজন",
+    "summary": "মডেল পরিচিত রোগের লক্ষণ খুঁজে পায়নি; তবু পুরো গাছ পরীক্ষা করুন।",
+    "cause": "মডেল তার পরিচিত রোগের মতো কোনো ধরন পায়নি। এতে গাছ সম্পূর্ণ সুস্থ প্রমাণিত হয় না।",
+    "symptoms": "দেখতে সুস্থ পাতাতেও শুরুর দিকের সংক্রমণ বা মডেলের অজানা রোগ থাকতে পারে।",
+    "management": [
+      "পুরো গাছ ও আশপাশের ফসল দেখুন। সমস্যা থাকলে কৃষি কর্মকর্তার পরামর্শ নিন।"
+    ],
+    "prevention": [
+      "নিয়মিত ফসল পর্যবেক্ষণ করুন এবং স্থানীয় কৃষি নির্দেশনা মেনে পরিচর্যা করুন।"
+    ],
+    "english": "Rice — healthy appearance",
+    "crop": "Rice",
+    "sources": [
+      [
+        "IRRI — Rice diseases reference",
+        "https://rice-diseases.irri.org/contents"
+      ]
+    ]
+  },
+  "tomato_bacterial_spot": {
+    "name": "টমেটোর ব্যাকটেরিয়াজনিত দাগ",
+    "tag": "ব্যাকটেরিয়াজনিত রোগ",
+    "summary": "পাতায় ছোট কালচে বা ভেজা ধরনের দাগ হতে পারে।",
+    "cause": "Xanthomonas নামের ব্যাকটেরিয়ার সংক্রমণে হয়। আক্রান্ত চারা ও পানির ছিটায় ছড়াতে পারে।",
+    "symptoms": "পাতায় ছোট কালচে বা পানিতে ভেজার মতো দাগ, কখনও হলদে রং দেখা যায়। ফলেও দাগ হতে পারে।",
+    "management": [
+      "ব্যবস্থা নেওয়ার আগে কৃষি কর্মকর্তার মাধ্যমে রোগটি নিশ্চিত করুন।",
+      "গাছ ভেজা থাকলে নাড়াচাড়া এড়িয়ে চলুন। পানির ছিটা কমান এবং ব্যবহৃত কৃষি সরঞ্জাম পরিষ্কার রাখুন।"
+    ],
+    "prevention": [
+      "রোগমুক্ত বীজ বা চারা ব্যবহার করুন। ফসলের অবশিষ্টাংশ যথাযথভাবে ব্যবস্থাপনা করুন।"
+    ],
+    "english": "Tomato bacterial spot",
+    "crop": "Tomato",
+    "sources": [
+      [
+        "University of Minnesota Extension",
+        "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/bacterial-spot-of-tomato-and-pepper"
+      ],
+      [
+        "UC IPM — Bacterial spot",
+        "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/"
+      ]
+    ]
+  },
+  "tomato_spotted_wilt": {
+    "name": "টমেটোর স্পটেড উইল্ট রোগ",
+    "tag": "ভাইরাসজনিত রোগ",
+    "summary": "পাতায় বাদামি দাগ, গাছ খাটো হওয়া বা ফলে গোলাকার দাগ দেখা দিতে পারে।",
+    "cause": "টমেটো স্পটেড উইল্ট ভাইরাসের কারণে হয়। থ্রিপস নামের ছোট পোকার মাধ্যমে ছড়ায়।",
+    "symptoms": "পাতায় তামাটে বা বাদামি রং, মরে যাওয়া অংশ, গাছের বৃদ্ধি কমে যাওয়া এবং ফলে গোলাকার দাগ দেখা দিতে পারে।",
+    "management": [
+      "বিশেষজ্ঞের মাধ্যমে ভাইরাসটি নিশ্চিত করুন। থ্রিপস পোকা নজরে রাখুন এবং সমন্বিত পোকা ব্যবস্থাপনার পরামর্শ নিন।"
+    ],
+    "prevention": [
+      "স্থানীয়ভাবে উপযোগী রোগসহনশীল জাত বেছে নিন এবং ভাইরাসের আশ্রয় হতে পারে এমন আগাছা নিয়ন্ত্রণ করুন।"
+    ],
+    "english": "Tomato spotted wilt",
+    "crop": "Tomato",
+    "sources": [
+      [
+        "UC IPM — Tomato spotted wilt",
+        "https://ipm.ucanr.edu/agriculture/tomato/tomato-spotted-wilt/"
+      ],
+      [
+        "Clemson Extension — Tomato diseases",
+        "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+      ]
+    ]
+  },
+  "tomato_healthy": {
+    "name": "টমেটোর পাতা আপাতদৃষ্টিতে সুস্থ",
+    "tag": "পর্যবেক্ষণ প্রয়োজন",
+    "summary": "পরিচিত রোগের ধরন পাওয়া যায়নি; অন্য পাতা ও ফল দেখুন।",
+    "cause": "মডেল তার পরিচিত রোগের কোনো ধরন পায়নি। তবে সংক্রমণ নেই, এমন নিশ্চয়তা নেই।",
+    "symptoms": "প্রথম দিকে সংক্রমণ দেখা নাও যেতে পারে। অন্য উৎসের পরীক্ষায় মডেল অনেক ব্যাকটেরিয়াজনিত দাগ শনাক্ত করতে পারেনি।",
+    "management": [
+      "অন্য পাতা ও ফল ভালো করে দেখুন। লক্ষণ থাকলে কৃষি কর্মকর্তার পরামর্শ নিন।"
+    ],
+    "prevention": [
+      "পরিষ্কার ও রোগমুক্ত চারা ব্যবহার করুন এবং নিয়মিত ফসল পর্যবেক্ষণ করুন।"
+    ],
+    "english": "Tomato — healthy appearance",
+    "crop": "Tomato",
+    "sources": [
+      [
+        "Clemson Extension — Tomato diseases",
+        "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+      ]
+    ]
+  }
+}
