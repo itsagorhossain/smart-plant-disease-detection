@@ -1,0 +1,1 @@
+{"name":"smart-plant-disease-detection","private":true,"type":"module","scripts":{"test":"node qa/policy-test.js"}}

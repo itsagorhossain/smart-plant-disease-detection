@@ -1,0 +1,212 @@
+{
+  "method": "Post-hoc policy redesign. Suppress healthy labels by design; require crop agreement, crop score >= 0.90 and top-two margin >= 0.30. Choose maximum coverage on validation among thresholds 0.50 to 0.95 in steps of 0.05 with accepted accuracy >=98% and coverage >=30%. Fixed design criteria are engineering choices, not proof of calibration or OOD detection. Correct user-selected crop simulated using true-label prefix. Old benchmark is original score >=0.50 without UI crop check. Previously viewed tests are retrospective, not fresh independent confirmation.",
+  "threshold": 0.8,
+  "crop_score": 0.9,
+  "margin": 0.3,
+  "validation_scan": [
+    {
+      "threshold": 0.5,
+      "n": 424,
+      "accepted": 217,
+      "correct": 202,
+      "incorrect": 15,
+      "rejected": 207,
+      "coverage": 0.5117924528301887,
+      "accepted_accuracy": 0.9308755760368663,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.55,
+      "n": 424,
+      "accepted": 216,
+      "correct": 201,
+      "incorrect": 15,
+      "rejected": 208,
+      "coverage": 0.5094339622641509,
+      "accepted_accuracy": 0.9305555555555556,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.6,
+      "n": 424,
+      "accepted": 212,
+      "correct": 199,
+      "incorrect": 13,
+      "rejected": 212,
+      "coverage": 0.5,
+      "accepted_accuracy": 0.9386792452830188,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.65,
+      "n": 424,
+      "accepted": 204,
+      "correct": 196,
+      "incorrect": 8,
+      "rejected": 220,
+      "coverage": 0.4811320754716981,
+      "accepted_accuracy": 0.9607843137254902,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.7,
+      "n": 424,
+      "accepted": 198,
+      "correct": 192,
+      "incorrect": 6,
+      "rejected": 226,
+      "coverage": 0.4669811320754717,
+      "accepted_accuracy": 0.9696969696969697,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.75,
+      "n": 424,
+      "accepted": 190,
+      "correct": 186,
+      "incorrect": 4,
+      "rejected": 234,
+      "coverage": 0.4481132075471698,
+      "accepted_accuracy": 0.9789473684210527,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.8,
+      "n": 424,
+      "accepted": 183,
+      "correct": 181,
+      "incorrect": 2,
+      "rejected": 241,
+      "coverage": 0.43160377358490565,
+      "accepted_accuracy": 0.9890710382513661,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.85,
+      "n": 424,
+      "accepted": 173,
+      "correct": 172,
+      "incorrect": 1,
+      "rejected": 251,
+      "coverage": 0.4080188679245283,
+      "accepted_accuracy": 0.9942196531791907,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.9,
+      "n": 424,
+      "accepted": 162,
+      "correct": 162,
+      "incorrect": 0,
+      "rejected": 262,
+      "coverage": 0.38207547169811323,
+      "accepted_accuracy": 1.0,
+      "wrong_healthy": 0
+    },
+    {
+      "threshold": 0.95,
+      "n": 424,
+      "accepted": 146,
+      "correct": 146,
+      "incorrect": 0,
+      "rejected": 278,
+      "coverage": 0.3443396226415094,
+      "accepted_accuracy": 1.0,
+      "wrong_healthy": 0
+    }
+  ],
+  "datasets": {
+    "validation": {
+      "csv_sha256": "c095a9d6229b2f0199d8134cbe44a378884fbf3219ad8a047447e61cf18e81f1",
+      "old": {
+        "n": 424,
+        "accepted": 372,
+        "correct": 343,
+        "incorrect": 29,
+        "rejected": 52,
+        "coverage": 0.8773584905660378,
+        "accepted_accuracy": 0.9220430107526881,
+        "wrong_healthy": 5
+      },
+      "new": {
+        "n": 424,
+        "accepted": 183,
+        "correct": 181,
+        "incorrect": 2,
+        "rejected": 241,
+        "coverage": 0.43160377358490565,
+        "accepted_accuracy": 0.9890710382513661,
+        "wrong_healthy": 0
+      }
+    },
+    "internal_test": {
+      "csv_sha256": "ab0718f137075c8b52d95f7cd0c0b83f818b9c35191b87456fd84c27d1f01acd",
+      "old": {
+        "n": 424,
+        "accepted": 375,
+        "correct": 347,
+        "incorrect": 28,
+        "rejected": 49,
+        "coverage": 0.8844339622641509,
+        "accepted_accuracy": 0.9253333333333333,
+        "wrong_healthy": 11
+      },
+      "new": {
+        "n": 424,
+        "accepted": 175,
+        "correct": 175,
+        "incorrect": 0,
+        "rejected": 249,
+        "coverage": 0.41273584905660377,
+        "accepted_accuracy": 1.0,
+        "wrong_healthy": 0
+      }
+    },
+    "external_rice": {
+      "csv_sha256": "e3180dd5e64b6ffdc34ef5b76a27433b6f272339e0a745d88fdbc65aedc8adab",
+      "old": {
+        "n": 425,
+        "accepted": 417,
+        "correct": 269,
+        "incorrect": 148,
+        "rejected": 8,
+        "coverage": 0.9811764705882353,
+        "accepted_accuracy": 0.645083932853717,
+        "wrong_healthy": 0
+      },
+      "new": {
+        "n": 425,
+        "accepted": 175,
+        "correct": 146,
+        "incorrect": 29,
+        "rejected": 250,
+        "coverage": 0.4117647058823529,
+        "accepted_accuracy": 0.8342857142857143,
+        "wrong_healthy": 0
+      }
+    },
+    "external_tomato": {
+      "csv_sha256": "fce518ccf8d618e5b3fb4ba8f190d78db32b2a58e871ca9096ce28d45eb7c825",
+      "old": {
+        "n": 400,
+        "accepted": 308,
+        "correct": 200,
+        "incorrect": 108,
+        "rejected": 92,
+        "coverage": 0.77,
+        "accepted_accuracy": 0.6493506493506493,
+        "wrong_healthy": 87
+      },
+      "new": {
+        "n": 400,
+        "accepted": 14,
+        "correct": 12,
+        "incorrect": 2,
+        "rejected": 386,
+        "coverage": 0.035,
+        "accepted_accuracy": 0.8571428571428571,
+        "wrong_healthy": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "architecture": "mobilenet",
+  "labels": [
+    "rice_blast",
+    "rice_tungro",
+    "rice_healthy",
+    "tomato_bacterial_spot",
+    "tomato_spotted_wilt",
+    "tomato_healthy"
+  ],
+  "input": "NCHW float32 RGB",
+  "resize_short": 256,
+  "crop_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "threshold": 0.5,
+  "definitive_predictions_enabled": true,
+  "sha256": "0f9fbc040d4ca3ac1696ad13d10236149f69341cf1e7e8191fb6fd95bdbd6080",
+  "bytes": 8899010,
+  "validation_samples": 18,
+  "max_logit_difference": 5.3942203521728516e-06,
+  "max_score_difference": 7.003545761108398e-07,
+  "top_label_agreement": true,
+  "export_check_pass": true,
+  "manifest_sha256": "d57094f4d8cd39354c91a030e589c241dcf11029ee673dace50cb4ad1e0f46b2",
+  "threshold_rule": "maximize validation coverage subject to accepted accuracy >= 0.90 and coverage >= 0.60; ties: accuracy, then higher threshold",
+  "validation_selective": {
+    "threshold": 0.5,
+    "n": 424,
+    "accepted": 372,
+    "rejected": 52,
+    "coverage": 0.8773584905660378,
+    "accepted_accuracy": 0.9220430107526881,
+    "accepted_correct": 343,
+    "accepted_errors": 29,
+    "per_class": {
+      "rice_blast": {
+        "n": 75,
+        "accepted": 47,
+        "accepted_correct": 28,
+        "coverage": 0.6266666666666667
+      },
+      "rice_tungro": {
+        "n": 24,
+        "accepted": 20,
+        "accepted_correct": 19,
+        "coverage": 0.8333333333333334
+      },
+      "rice_healthy": {
+        "n": 70,
+        "accepted": 50,
+        "accepted_correct": 45,
+        "coverage": 0.7142857142857143
+      },
+      "tomato_bacterial_spot": {
+        "n": 79,
+        "accepted": 79,
+        "accepted_correct": 75,
+        "coverage": 1.0
+      },
+      "tomato_spotted_wilt": {
+        "n": 90,
+        "accepted": 90,
+        "accepted_correct": 90,
+        "coverage": 1.0
+      },
+      "tomato_healthy": {
+        "n": 86,
+        "accepted": 86,
+        "accepted_correct": 86,
+        "coverage": 1.0
+      }
+    }
+  }
+}

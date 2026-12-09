@@ -1,0 +1,35 @@
+{
+  "status": "PARITY_PASS_EXPERIMENTAL_ONLY",
+  "classes": [
+    "rice",
+    "tomato"
+  ],
+  "n_parity_samples": 96,
+  "same_crop_as_previous": 96,
+  "max_pytorch_onnx_abs_diff": 5.960464477539062e-7,
+  "max_previous_probability_abs_diff": 6.408517003730907e-7,
+  "onnx_sha256": "f09a427680f633d670aff3e584be9de01f3b55ecdfb1ef98753c62c2d674bb76",
+  "onnx_bytes": 8873908,
+  "preprocessing": {
+    "rgb": true,
+    "exif_transpose": true,
+    "resize_short_side": 256,
+    "center_crop": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "input": "float32 NCHW"
+  },
+  "limitations": [
+    "Two-crop suggestion only; user confirmation needed; other crops and nonplants can be forced into either class.",
+    "Similarity gate omitted due to external rejection. No disease inference or unknown-condition certification.",
+    "Parity on historical samples, not fresh independent validation. No deployment."
+  ]
+}
